@@ -3,6 +3,7 @@
 import { useState } from "react";
 import RecipeCard from "./RecipeCard";
 import type { Recipe } from "../data/recipes";
+import Link from "next/link";
 
 export default function RecipeGrid({ recipes }: { recipes: Recipe[] }) {
   const [query, setQuery] = useState("");
@@ -30,7 +31,13 @@ export default function RecipeGrid({ recipes }: { recipes: Recipe[] }) {
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
+            <Link
+              href={`/Recipe/${recipe.id}`}
+              key={recipe.id}
+              className="group"
+            >
+              <RecipeCard recipe={recipe} />
+            </Link>
           ))}
         </div>
       )}
